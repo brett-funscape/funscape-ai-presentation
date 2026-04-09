@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 60px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            padding: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 40px;
+        }
+        .scenario-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .scenario-item {
+            padding-top: 24px;
+            border-top: 1px solid #333;
+            font-size: 20px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.5;
+            display: flex;
+            gap: 16px;
+        }
+        .scenario-icon {
+            color: #10B981;
+            font-size: 24px;
+            margin-top: 2px;
+        }
+        
+        /* Chat Mockup */
+        .chat-mockup {
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #333;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            font-size: 16px;
+            font-weight: 800;
+            color: #F3F4F6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-body {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .message {
+            display: flex;
+            gap: 16px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #F3F4F6;
+            flex-shrink: 0;
+        }
+        .avatar.ai {
+            background-color: #10B981;
+            color: #121212;
+        }
+        .message-content {
+            flex-grow: 1;
+        }
+        .message-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.6;
+            padding: 16px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+        .message.ai .message-text {
+            background-color: #121212;
+            border-color: #10B981;
+            color: #F3F4F6;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <h2 class="title">ChatGPT In Practice</h2>
+            <div class="scenario-list">
+                <div class="scenario-item">
+                    <div class="scenario-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <div>"Help me structure a pitch for a new enterprise client"</div>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <div>"What are the risks of this pricing model?"</div>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <div>"Summarise this 40-page report into 5 key decisions"</div>
+                </div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="chat-mockup">
+                <div class="chat-header">
+                    <i class="fa-solid fa-robot" style="color: #10B981;"></i> ChatGPT
+                </div>
+                <div class="chat-body">
+                    <div class="message user">
+                        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Help me structure a pitch for a new enterprise client. They are concerned about implementation time and ROI.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="message ai">
+                        <div class="avatar ai"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Here is a 5-part pitch structure focused on speed and returns:<br><br>
+                                1. <strong>The Problem:</strong> Acknowledge their specific pain points.<br>
+                                2. <strong>The Solution:</strong> Introduce the product briefly.<br>
+                                3. <strong>Implementation Timeline:</strong> Show a clear 30-day rollout plan.<br>
+                                4. <strong>ROI Projection:</strong> Present conservative and aggressive models.<br>
+                                5. <strong>Next Steps:</strong> Propose a low-risk pilot.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 60% 40%;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 60px 80px 80px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-panel {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            background-color: #1a1a1a;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 50px;
+        }
+        
+        /* Flow Diagram */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .flow-line {
+            position: absolute;
+            left: 24px;
+            top: 24px;
+            bottom: 40px;
+            width: 2px;
+            background-color: #333;
+            z-index: 1;
+        }
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #121212;
+            border: 2px solid #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #10B981;
+            margin-right: 24px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            padding-top: 8px;
+        }
+        .step-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F3F4F6;
+            margin-bottom: 8px;
+        }
+        .step-desc {
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.5;
+        }
+        
+        /* Right Panel Content */
+        .use-cases-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #10B981;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+        .use-cases-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+        .use-case-item {
+            font-size: 18px;
+            font-weight: 500;
+            color: #F3F4F6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .use-case-item i {
+            color: #10B981;
+            font-size: 14px;
+        }
+        
+        /* Website Mockup */
+        .mockup-container {
+            width: 100%;
+            border: 1px solid #333;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .mockup-header {
+            height: 30px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+        .mockup-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #333;
+        }
+        .mockup-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .mockup-hero {
+            height: 100px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9CA3AF;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .mockup-card {
+            height: 80px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+        .mockup-btn {
+            height: 40px;
+            background-color: #10B981;
+            width: 120px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <h2 class="title">What Lovable Does</h2>
+            
+            <div class="flow-container">
+                <div class="flow-line"></div>
+                <div class="flow-step">
+                    <div class="step-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="step-content">
+                        <h3 class="step-title">1. Write a prompt</h3>
+                        <p class="step-desc">Describe what you need in plain English.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="step-content">
+                        <h3 class="step-title">2. AI builds it</h3>
+                        <p class="step-desc">Full website generated in minutes, not weeks.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div class="step-content">
+                        <h3 class="step-title">3. Publish & sell</h3>
+                        <p class="step-desc">Live, functional, and sales-ready immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="use-cases-title">Perfect For</div>
+            <div class="use-cases-list">
+                <div class="use-case-item"><i class="fa-solid fa-square"></i> Landing pages</div>
+                <div class="use-case-item"><i class="fa-solid fa-square"></i> Campaign microsites</div>
+                <div class="use-case-item"><i class="fa-solid fa-square"></i> Client-facing tools</div>
+            </div>
+            
+            <div class="mockup-container">
+                <div class="mockup-header">
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-hero">Generated Site</div>
+                    <div class="mockup-grid">
+                        <div class="mockup-card"></div>
+                        <div class="mockup-card"></div>
+                        <div class="mockup-card"></div>
+                    </div>
+                    <div class="mockup-btn"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

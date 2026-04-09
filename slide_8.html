@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 768px 1fr;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 80px 80px 100px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #161616;
+            position: relative;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .section-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #10B981;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 32px;
+        }
+        .key-idea {
+            font-size: 24px;
+            font-weight: 500;
+            color: #F3F4F6;
+            line-height: 1.5;
+            padding-left: 24px;
+            border-left: 4px solid #333;
+            margin-bottom: 48px;
+        }
+        .points-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .point-icon {
+            font-size: 24px;
+            color: #10B981;
+            margin-top: 2px;
+        }
+        .point-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.4;
+        }
+        .point-text strong {
+            color: #F3F4F6;
+            font-weight: 800;
+        }
+        
+        /* Visual Metaphor */
+        .icon-cluster {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-icon {
+            font-size: 140px;
+            color: #333;
+            position: absolute;
+            z-index: 1;
+        }
+        .overlay-icon-1 {
+            font-size: 60px;
+            color: #10B981;
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            z-index: 2;
+            background-color: #161616;
+            padding: 10px;
+        }
+        .overlay-icon-2 {
+            font-size: 50px;
+            color: #F3F4F6;
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            z-index: 2;
+            background-color: #161616;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <div class="section-label">ChatGPT</div>
+            <h2 class="title">Projects = Business Memory</h2>
+            
+            <div class="key-idea">
+                Projects store context so AI remembers your business, your tone, your goals.
+            </div>
+            
+            <div class="points-list">
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
+                    <div class="point-text"><strong>Upload docs, briefs, SOPs</strong> to build a knowledge base.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="point-text"><strong>AI responds in context</strong> — tailored to your business, not generically.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="point-text"><strong>Persistent across sessions</strong> so you never start from scratch.</div>
+                </div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="icon-cluster">
+                <i class="fa-solid fa-folder-open main-icon"></i>
+                <i class="fa-solid fa-brain overlay-icon-1"></i>
+                <i class="fa-solid fa-file-lines overlay-icon-2"></i>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 45% 55%;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 60px 80px 80px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            position: relative;
+            background-color: #161616;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #3B82F6;
+            margin-bottom: 24px;
+        }
+        .section-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #3B82F6;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #F3F4F6;
+            margin-bottom: 48px;
+        }
+        .points-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .point-icon {
+            font-size: 24px;
+            color: #3B82F6;
+            margin-top: 2px;
+        }
+        .point-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.4;
+        }
+        .point-text strong {
+            color: #F3F4F6;
+            font-weight: 800;
+        }
+        
+        /* Hub and Spoke Diagram */
+        .diagram-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+        .line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 2px;
+            width: 200px;
+            background-color: #333;
+            transform-origin: left center;
+            z-index: 1;
+        }
+        .line-1 { transform: translateY(-50%) rotate(-90deg); }
+        .line-2 { transform: translateY(-50%) rotate(-18deg); }
+        .line-3 { transform: translateY(-50%) rotate(54deg); }
+        .line-4 { transform: translateY(-50%) rotate(126deg); }
+        .line-5 { transform: translateY(-50%) rotate(198deg); }
+        
+        .node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #9CA3AF;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+        }
+        .node i {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .node span {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .node-center {
+            width: 140px;
+            height: 140px;
+            background-color: #3B82F6;
+            border: none;
+            color: #121212;
+        }
+        .node-center i {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .node-center span {
+            font-size: 16px;
+            color: #121212;
+        }
+        
+        /* Positioning nodes at radius 200px */
+        .node-1 { top: calc(50% - 200px); left: 50%; }
+        .node-2 { top: calc(50% - 62px); left: calc(50% + 190px); }
+        .node-3 { top: calc(50% + 162px); left: calc(50% + 118px); }
+        .node-4 { top: calc(50% + 162px); left: calc(50% - 118px); }
+        .node-5 { top: calc(50% - 62px); left: calc(50% - 190px); }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <div class="section-label">Agent Mode</div>
+            <h2 class="title">AI Does the Work</h2>
+            
+            <div class="points-list">
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="point-text"><strong>AI executes tasks autonomously</strong> without constant prompting.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-link"></i></div>
+                    <div class="point-text"><strong>Connects tools</strong> like email, calendar, CRM, and docs into one system.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="point-text"><strong>Automates multi-step workflows</strong> end-to-end, saving hours of manual work.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="diagram-container">
+                <!-- Connecting Lines -->
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+                <div class="line line-4"></div>
+                <div class="line line-5"></div>
+                
+                <!-- Nodes -->
+                <div class="node node-1">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email</span>
+                </div>
+                <div class="node node-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Calendar</span>
+                </div>
+                <div class="node node-3">
+                    <i class="fa-solid fa-users"></i>
+                    <span>CRM</span>
+                </div>
+                <div class="node node-4">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Docs</span>
+                </div>
+                <div class="node node-5">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Web</span>
+                </div>
+                
+                <!-- Center Node -->
+                <div class="node node-center">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>AI Agent</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

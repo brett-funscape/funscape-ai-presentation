@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 45% 55%;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 60px 80px 80px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #161616;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #EAB308; /* Yellow/Gold accent for Content Tools */
+            margin-bottom: 24px;
+        }
+        .section-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #EAB308;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #F3F4F6;
+            margin-bottom: 48px;
+        }
+        .points-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .point-icon {
+            font-size: 24px;
+            color: #EAB308;
+            margin-top: 2px;
+        }
+        .point-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.4;
+        }
+        .point-text strong {
+            color: #F3F4F6;
+            font-weight: 800;
+        }
+        
+        /* Image Grid Mockup */
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            height: 100%;
+        }
+        .image-placeholder {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+        .image-placeholder.large {
+            grid-row: span 2;
+            background-color: #121212;
+            border-color: #EAB308;
+        }
+        .image-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .image-placeholder.large .image-icon {
+            font-size: 80px;
+            color: #EAB308;
+            opacity: 0.5;
+        }
+        .image-label {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .image-placeholder.large .image-label {
+            color: #EAB308;
+        }
+        
+        /* Decorative elements for the large placeholder to make it look "cinematic" */
+        .cinematic-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background-color: #000;
+        }
+        .cinematic-bar.top { top: 0; }
+        .cinematic-bar.bottom { bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <div class="section-label">Content Tools &mdash; Higgsfield</div>
+            <h2 class="title">Images That Don't Look AI-Generated</h2>
+            
+            <div class="points-list">
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <div class="point-text"><strong>Cinematic quality visuals</strong> that look like they were shot on set.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-palette"></i></div>
+                    <div class="point-text"><strong>Brand-consistent imagery</strong> tailored to your specific aesthetic.</div>
+                </div>
+                <div class="point-item">
+                    <div class="point-icon"><i class="fa-solid fa-user-slash"></i></div>
+                    <div class="point-text"><strong>No designer required</strong> — generate assets instantly.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="image-grid">
+                <div class="image-placeholder large">
+                    <div class="cinematic-bar top"></div>
+                    <div class="image-icon"><i class="fa-solid fa-image"></i></div>
+                    <div class="image-label">Cinematic Hero</div>
+                    <div class="cinematic-bar bottom"></div>
+                </div>
+                <div class="image-placeholder">
+                    <div class="image-icon"><i class="fa-solid fa-image"></i></div>
+                    <div class="image-label">Product Shot</div>
+                </div>
+                <div class="image-placeholder">
+                    <div class="image-icon"><i class="fa-solid fa-image"></i></div>
+                    <div class="image-label">Lifestyle Asset</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

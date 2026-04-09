@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 45% 55%;
+            background-color: #121212;
+        }
+        .left-panel {
+            /* keep top padding to preserve title spacing, reduce bottom padding to fit under 720px */
+            padding: 80px 60px 10px 80px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            /* reduce bottom padding only */
+            padding: 80px 80px 10px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+        }
+        .section-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #10B981;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 50px;
+        }
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px 0; /* slightly reduced from 24px */
+            border-top: 1px solid #333;
+        }
+        .list-item:last-child {
+            border-bottom: 1px solid #333;
+        }
+        .icon-box {
+            width: 40px;
+            font-size: 24px;
+            color: #10B981;
+            margin-top: 4px;
+        }
+        .text-box {
+            flex: 1;
+        }
+        .item-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F3F4F6;
+            margin-bottom: 8px;
+        }
+        .item-desc {
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.5;
+        }
+        
+        /* Video Editor Mockup */
+        .mockup-container {
+            width: 100%;
+            border: 1px solid #333;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+        }
+        .mockup-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #F3F4F6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .mockup-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 300px;
+        }
+        .video-preview {
+            border-right: 1px solid #333;
+            background-color: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(16, 185, 129, 0.2);
+            border: 2px solid #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10B981;
+            font-size: 24px;
+        }
+        .transcript-area {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* slightly reduced gap */
+            overflow: hidden;
+        }
+        .speaker-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #10B981;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .transcript-text {
+            font-size: 16px;
+            color: #F3F4F6;
+            line-height: 1.6;
+        }
+        .highlight-delete {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+            text-decoration: line-through;
+            padding: 0 4px;
+            border: 1px solid #EF4444;
+        }
+        .highlight-active {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-bottom: 2px solid #10B981;
+        }
+        .timeline-area {
+            height: 80px;
+            border-top: 1px solid #333;
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 4px;
+        }
+        .timeline-bar {
+            flex: 1;
+            background-color: #333;
+        }
+        .timeline-bar.active {
+            background-color: #10B981;
+        }
+        .timeline-bar.deleted {
+            background-color: #EF4444;
+            opacity: 0.3;
+        }
+        .playhead {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background-color: #F3F4F6;
+            left: 40%;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <div class="section-label">Content Tools &mdash; Descript</div>
+            <h2 class="title">Edit Video Like a Document</h2>
+            
+            <div class="list-container">
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-eraser"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Remove Filler Words</h3>
+                        <p class="item-desc">Automatically delete "ums" and "ahs" with one click.</p>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Text-Based Editing</h3>
+                        <p class="item-desc">Edit the video by simply editing the transcript.</p>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Publish-Ready Fast</h3>
+                        <p class="item-desc">Produce polished content in a fraction of the time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="mockup-container">
+                <div class="mockup-header">
+                    <div class="header-title">
+                        <i class="fa-solid fa-scissors" style="color: #10B981;"></i>
+                        <span>Promo_Video_v2.mp4</span>
+                    </div>
+                    <div style="color: #9CA3AF; font-size: 14px;"><i class="fa-solid fa-download"></i> Export</div>
+                </div>
+                <div class="mockup-body">
+                    <div class="video-preview">
+                        <div class="play-button"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="transcript-area">
+                        <div>
+                            <div class="speaker-label">Speaker 1</div>
+                            <div class="transcript-text">
+                                Welcome to the new platform. <span class="highlight-delete">Um, basically,</span> we designed this to <span class="highlight-active">save you hours of manual work</span> every single week.
+                            </div>
+                        </div>
+                        <div>
+                            <div class="speaker-label">Speaker 1</div>
+                            <div class="transcript-text">
+                                <span class="highlight-delete">Like, you know,</span> it's completely automated from start to finish.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-area" style="position: relative;">
+                    <div class="timeline-bar" style="height: 40%;"></div>
+                    <div class="timeline-bar" style="height: 60%;"></div>
+                    <div class="timeline-bar deleted" style="height: 30%;"></div>
+                    <div class="timeline-bar deleted" style="height: 20%;"></div>
+                    <div class="timeline-bar active" style="height: 80%;"></div>
+                    <div class="timeline-bar active" style="height: 100%;"></div>
+                    <div class="timeline-bar active" style="height: 70%;"></div>
+                    <div class="timeline-bar" style="height: 50%;"></div>
+                    <div class="timeline-bar deleted" style="height: 40%;"></div>
+                    <div class="timeline-bar" style="height: 60%;"></div>
+                    <div class="timeline-bar" style="height: 90%;"></div>
+                    <div class="playhead"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

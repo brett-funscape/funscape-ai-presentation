@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #121212;
+            position: relative;
+            overflow: hidden;
+        }
+        .left-panel {
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+            position: relative;
+            z-index: 2;
+        }
+        .right-panel {
+            position: relative;
+            background: linear-gradient(135deg, #121212 0%, #1a2a24 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo {
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 50px;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #F3F4F6;
+        }
+        .subtitle {
+            font-size: 32px;
+            font-weight: 500;
+            color: #10B981;
+            margin-bottom: auto;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+        }
+        /* Abstract Network Graphic using CSS only */
+        .network-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.5;
+        }
+        .node-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #10B981;
+        }
+        .node-dot.large {
+            width: 20px;
+            height: 20px;
+        }
+        .node-dot.small {
+            width: 8px;
+            height: 8px;
+        }
+        .connect-line {
+            position: absolute;
+            height: 1px;
+            background-color: #10B981;
+            opacity: 0.3;
+            transform-origin: left center;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <img src="assets/funscape_logo_vertical.jpg" alt="Funscape Logo" class="logo" />
+            <div class="accent-line"></div>
+            <h1 class="title">How I Use AI Across My Businesses</h1>
+            <h2 class="subtitle">Practical Applications. Not Theory.</h2>
+            <div class="footer">2026</div>
+        </div>
+        <div class="right-panel">
+            <div class="network-bg">
+                <!-- Dots -->
+                <div class="node-dot large" style="top: 30%; left: 25%;"></div>
+                <div class="node-dot" style="top: 55%; left: 60%;"></div>
+                <div class="node-dot small" style="top: 20%; left: 70%;"></div>
+                <div class="node-dot" style="top: 70%; left: 30%;"></div>
+                <div class="node-dot large" style="top: 80%; left: 65%;"></div>
+                <div class="node-dot small" style="top: 45%; left: 15%;"></div>
+                <div class="node-dot" style="top: 15%; left: 45%;"></div>
+                <!-- Rings around large nodes -->
+                <div style="position:absolute; top: calc(30% - 20px); left: calc(25% - 20px); width: 58px; height: 58px; border: 1px solid #10B981; opacity: 0.3;"></div>
+                <div style="position:absolute; top: calc(80% - 24px); left: calc(65% - 24px); width: 66px; height: 66px; border: 1px solid #10B981; opacity: 0.2;"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

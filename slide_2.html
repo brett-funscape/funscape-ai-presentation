@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 80px 60px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-panel {
+            padding: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 40px;
+            align-content: center;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+        }
+        .grid-item {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        .icon-container {
+            font-size: 32px;
+            color: #10B981;
+            margin-bottom: 20px;
+        }
+        .item-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F3F4F6;
+            margin-bottom: 12px;
+        }
+        .item-desc {
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <h2 class="title">What AI Actually Does For Me</h2>
+        </div>
+        <div class="right-panel">
+            <div class="grid-item">
+                <div class="icon-container"><i class="fa-solid fa-brain"></i></div>
+                <h3 class="item-title">Thinking</h3>
+                <p class="item-desc">Brainstorming, strategy, and complex problem-solving.</p>
+            </div>
+            <div class="grid-item">
+                <div class="icon-container"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="item-title">Execution</h3>
+                <p class="item-desc">Building, writing, and automating workflows.</p>
+            </div>
+            <div class="grid-item">
+                <div class="icon-container"><i class="fa-solid fa-bullseye"></i></div>
+                <h3 class="item-title">Coaching</h3>
+                <p class="item-desc">Feedback, analysis, and continuous improvement.</p>
+            </div>
+            <div class="grid-item">
+                <div class="icon-container"><i class="fa-solid fa-chart-line"></i></div>
+                <h3 class="item-title">Cost Reduction</h3>
+                <p class="item-desc">Fewer hires, faster output, higher margins.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

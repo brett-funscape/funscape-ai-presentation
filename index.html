@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I Use AI Across My Businesses — Funscape</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            color: #F3F4F6;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Slide Stage ── */
+        #stage {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        #slide-frame {
+            width: 1280px;
+            height: 720px;
+            border: none;
+            display: block;
+            background: #121212;
+        }
+
+        /* ── Controls Bar ── */
+        #controls {
+            width: 1280px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            flex-shrink: 0;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: 1px solid #333;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 12px 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: none;
+        }
+
+        .ctrl-btn:hover {
+            background-color: #1a1a1a;
+            border-color: #10B981;
+            color: #10B981;
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+            border-color: #333;
+            color: #9CA3AF;
+        }
+
+        .ctrl-btn:disabled:hover {
+            background: none;
+            border-color: #333;
+            color: #9CA3AF;
+        }
+
+        /* ── Slide Counter ── */
+        #counter {
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+            letter-spacing: 2px;
+        }
+
+        #counter span {
+            color: #F3F4F6;
+            font-weight: 800;
+        }
+
+        /* ── Progress Bar ── */
+        #progress-bar-wrap {
+            width: 1280px;
+            height: 3px;
+            background-color: #222;
+            flex-shrink: 0;
+        }
+
+        #progress-bar {
+            height: 3px;
+            background-color: #10B981;
+            transition: width 0.2s ease;
+        }
+
+        /* ── Slide Thumbnails (dot nav) ── */
+        #dot-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #333;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .dot:hover { background-color: #9CA3AF; }
+        .dot.active { background-color: #10B981; width: 24px; }
+
+        /* ── Keyboard hint ── */
+        #hint {
+            font-size: 13px;
+            color: #4B5563;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* ── Fullscreen scale wrapper ── */
+        #scaler {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="scaler">
+    <!-- Progress Bar -->
+    <div id="progress-bar-wrap">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Slide Stage -->
+    <div id="stage">
+        <iframe id="slide-frame" src="" scrolling="no"></iframe>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+        <button class="ctrl-btn" id="btn-prev" onclick="navigate(-1)">
+            <i class="fa-solid fa-chevron-left"></i> Prev
+        </button>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <div id="dot-nav"></div>
+            <div id="counter">Slide <span id="cur">1</span> of <span id="total">21</span></div>
+        </div>
+
+        <button class="ctrl-btn" id="btn-next" onclick="navigate(1)">
+            Next <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <div id="hint">← → Arrow keys &nbsp;|&nbsp; Space to advance</div>
+</div>
+
+<script>
+    const SLIDES = [
+        'slide_1.html',
+        'slide_2.html',
+        'slide_3.html',
+        'slide_4.html',
+        'slide_5.html',
+        'slide_6.html',
+        'slide_7.html',
+        'slide_8.html',
+        'slide_9.html',
+        'slide_10.html',
+        'slide_11.html',
+        'slide_12.html',
+        'slide_13.html',
+        'slide_14.html',
+        'slide_15.html',
+        'slide_16.html',
+        'slide_17.html',
+        'slide_18.html',
+        'slide_19.html',
+        'slide_20.html',
+        'slide_21.html',
+    ];
+
+    let current = 0;
+    const frame = document.getElementById('slide-frame');
+    const curEl = document.getElementById('cur');
+    const totalEl = document.getElementById('total');
+    const progressBar = document.getElementById('progress-bar');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const dotNav = document.getElementById('dot-nav');
+
+    totalEl.textContent = SLIDES.length;
+
+    // Build dot nav
+    SLIDES.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goTo(i);
+        dotNav.appendChild(dot);
+    });
+
+    function goTo(index) {
+        current = Math.max(0, Math.min(SLIDES.length - 1, index));
+        frame.src = SLIDES[current];
+        curEl.textContent = current + 1;
+        progressBar.style.width = ((current + 1) / SLIDES.length * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === SLIDES.length - 1;
+        document.querySelectorAll('.dot').forEach((d, i) => {
+            d.className = 'dot' + (i === current ? ' active' : '');
+        });
+    }
+
+    function navigate(dir) { goTo(current + dir); }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+            e.preventDefault();
+            navigate(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            navigate(-1);
+        }
+    });
+
+    // Scale to fit viewport
+    function scaleToFit() {
+        const scaler = document.getElementById('scaler');
+        const totalH = 720 + 3 + 80 + 30; // stage + progress + controls + hint
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scaleX = vw / 1280;
+        const scaleY = vh / totalH;
+        const scale = Math.min(scaleX, scaleY, 1);
+        scaler.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener('resize', scaleToFit);
+    scaleToFit();
+
+    // Init
+    goTo(0);
+</script>
+</body>
+</html>

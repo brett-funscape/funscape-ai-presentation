@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #121212;
+        }
+        .left-panel {
+            /* keep top padding (title upper padding) as required */
+            padding: 80px 40px 40px 80px; /* reduced right + bottom padding */
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-panel {
+            padding: 48px; /* reduced to compact visuals */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #1a1a1a;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #F59E0B;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 24px; /* reduced spacing under title */
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 14px; /* tightened gap */
+            margin-bottom: 24px; /* reduced bottom margin */
+        }
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .step-label {
+            width: 100px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #F59E0B;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-top: 4px;
+        }
+        .step-content {
+            flex: 1;
+            font-size: 20px;
+            font-weight: 500;
+            color: #F3F4F6;
+            line-height: 1.5;
+            padding-bottom: 12px; /* reduced inner padding */
+            border-bottom: 1px solid #333;
+        }
+        .process-step:last-child .step-content {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        /* Result Callout */
+        .result-box {
+            background-color: #F59E0B;
+            padding: 14px; /* reduced padding */
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+        }
+        .result-icon {
+            font-size: 40px;
+            color: #121212;
+        }
+        .result-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #121212;
+            line-height: 1.3;
+        }
+        
+        /* Before/After Visual */
+        .visual-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* reduced gap */
+            align-items: center;
+        }
+        .visual-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 20px; /* tightened gap */
+        }
+        .visual-label {
+            width: 80px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #9CA3AF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: right;
+        }
+        .visual-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Blank Doc Mockup */
+        .blank-doc {
+            width: 200px;
+            height: 200px; /* reduced height */
+            background-color: #121212;
+            border: 2px dashed #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 40px;
+        }
+        
+        /* Slide Deck Mockup */
+        .slide-deck {
+            display: flex;
+            gap: 12px; /* tightened */
+        }
+        .slide-mockup {
+            width: 160px;
+            height: 72px; /* reduced height */
+            background-color: #121212;
+            border: 1px solid #F59E0B;
+            display: flex;
+            flex-direction: column;
+            padding: 8px; /* reduced padding */
+            gap: 8px;
+        }
+        .slide-mockup.title-slide {
+            justify-content: center;
+            align-items: center;
+            background-color: #F59E0B;
+        }
+        .slide-line {
+            height: 4px;
+            background-color: #333;
+        }
+        .slide-line.accent {
+            background-color: #F59E0B;
+            width: 40%;
+        }
+        .slide-line.dark {
+            background-color: #121212;
+            width: 80%;
+        }
+        .slide-box {
+            flex: 1;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <h2 class="title">Sales Presentation &mdash;<br>Built by Claude</h2>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-label">Input</div>
+                    <div class="step-content">
+                        Client brief + product info + tone guide
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-label">Output</div>
+                    <div class="step-content">
+                        Full slide deck, structured narrative, ready to present
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-box">
+                <div class="result-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                <div class="result-text">What used to take 2 days &rarr;<br>Done in 30 minutes</div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="visual-container">
+                <div class="visual-row">
+                    <div class="visual-label">Before</div>
+                    <div class="visual-content">
+                        <div class="blank-doc">
+                            <i class="fa-regular fa-file"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="color: #F59E0B; font-size: 24px; margin-left: 110px;">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                
+                <div class="visual-row">
+                    <div class="visual-label" style="color: #F59E0B;">After</div>
+                    <div class="visual-content">
+                        <div class="slide-deck">
+                            <div class="slide-mockup title-slide">
+                                <div class="slide-line dark"></div>
+                                <div class="slide-line dark" style="width: 50%;"></div>
+                            </div>
+                            <div class="slide-mockup">
+                                <div class="slide-line accent"></div>
+                                <div class="slide-box"></div>
+                            </div>
+                            <div class="slide-mockup">
+                                <div class="slide-line accent"></div>
+                                <div class="slide-line" style="width: 100%;"></div>
+                                <div class="slide-line" style="width: 100%;"></div>
+                                <div class="slide-line" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

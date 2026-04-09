@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 55% 45%;
+            background-color: #121212;
+        }
+        .left-panel {
+            /* keep top padding to preserve title spacing */
+            padding: 80px 60px 20px 80px;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-panel {
+            /* reduced padding to save vertical space */
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #1a1a1a;
+        }
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background-color: #10B981;
+            margin-bottom: 20px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #F3F4F6;
+            margin-bottom: 50px;
+        }
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            /* shrunk inner padding to reduce total height */
+            padding: 12px 0;
+            border-top: 1px solid #333;
+        }
+        .list-item:last-child {
+            border-bottom: 1px solid #333;
+        }
+        .icon-box {
+            width: 40px;
+            font-size: 24px;
+            color: #10B981;
+            margin-top: 4px;
+        }
+        .text-box {
+            flex: 1;
+        }
+        .item-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F3F4F6;
+            margin-bottom: 8px;
+        }
+        .item-desc {
+            font-size: 18px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.5;
+        }
+        
+        /* Chat Mockup */
+        .chat-mockup {
+            width: 100%;
+            border: 1px solid #333;
+            background-color: #121212;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            padding: 16px;
+            border-bottom: 1px solid #333;
+            font-size: 16px;
+            font-weight: 800;
+            color: #F3F4F6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-body {
+            /* reduced padding to tighten layout */
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .message {
+            padding: 16px;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .msg-user {
+            background-color: #2A2A2A;
+            color: #F3F4F6;
+            align-self: flex-end;
+            width: 85%;
+            border-left: 4px solid #9CA3AF;
+        }
+        .msg-ai {
+            background-color: #1A2A24;
+            color: #F3F4F6;
+            align-self: flex-start;
+            width: 90%;
+            border-left: 4px solid #10B981;
+        }
+        .msg-label {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .msg-user .msg-label { color: #9CA3AF; }
+        .msg-ai .msg-label { color: #10B981; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="accent-line"></div>
+            <h2 class="title">What I Use ChatGPT For</h2>
+            
+            <div class="list-container">
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Brainstorming</h3>
+                        <p class="item-desc">New ideas, angles, and approaches fast.</p>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-filter"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Clarifying Ideas</h3>
+                        <p class="item-desc">Test thinking before committing.</p>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Writing</h3>
+                        <p class="item-desc">Emails, proposals, scripts, and copy.</p>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="icon-box"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="text-box">
+                        <h3 class="item-title">Learning Systems</h3>
+                        <p class="item-desc">Understand complex topics quickly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="chat-mockup">
+                <div class="chat-header">
+                    <i class="fa-solid fa-robot" style="color: #10B981;"></i>
+                    <span>ChatGPT Session</span>
+                </div>
+                <div class="chat-body">
+                    <div class="message msg-user">
+                        <div class="msg-label">Prompt</div>
+                        <div>Act as a devil's advocate. I'm planning to launch a new enterprise tier for my SaaS. What are the top 3 reasons this might fail?</div>
+                    </div>
+                    <div class="message msg-ai">
+                        <div class="msg-label">Response</div>
+                        <div>1. <strong>Sales Cycle Misalignment:</strong> Enterprise sales take 6-12 months. If your cash flow relies on quick conversions, this will drain resources.<br><br>2. <strong>Support Overhead:</strong> Enterprise clients expect SLAs and dedicated account managers, not self-serve docs.<br><br>3. <strong>Feature Bloat:</strong> You risk building custom features for one large client that alienate your core user base.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

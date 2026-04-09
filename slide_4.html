@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #F3F4F6; }
+        .slide-container { 
+            width: 1280px; 
+            min-height: 720px; 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: #121212;
+        }
+        .left-panel {
+            padding: 120px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid #333;
+        }
+        .right-panel {
+            background-color: #10B981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section-label {
+            font-size: 20px;
+            font-weight: 800;
+            color: #10B981;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .title {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #F3F4F6;
+            margin-bottom: 32px;
+        }
+        .subtitle {
+            font-size: 28px;
+            font-weight: 500;
+            color: #9CA3AF;
+            line-height: 1.4;
+            border-top: 1px solid #333;
+            padding-top: 32px;
+        }
+        .icon-container {
+            font-size: 240px;
+            color: #121212;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-panel">
+            <div class="section-label">Section 01 &mdash; ChatGPT</div>
+            <h2 class="title">The Thinking Engine</h2>
+            <p class="subtitle">Where strategy, clarity, and ideas begin.</p>
+        </div>
+        <div class="right-panel">
+            <div class="icon-container">
+                <i class="fa-solid fa-comment-dots"></i>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
